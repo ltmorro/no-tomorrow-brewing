@@ -1,0 +1,105 @@
+.tv-page {
+  --tv-cream: #f3ebd9;
+  --tv-orange: #f56600;
+  --tv-muted: #94a9b8;
+  --tv-rule: #554e5c;
+  background: #211e29;
+  color: var(--tv-cream);
+  font:
+    1rem/1.4 'IBM Plex Sans',
+    sans-serif;
+}
+.tv-dashboard {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: clamp(1.3rem, 4vw, 4.5rem) 6vw;
+}
+.tv-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem clamp(0.8rem, 2vw, 2rem);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--tv-orange);
+}
+.tv-heading img {
+  width: clamp(2.75rem, 6vw, 6rem);
+  height: auto;
+}
+.tv-heading h1,
+.tv-tap h2 {
+  margin: 0;
+  font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.03;
+  overflow-wrap: anywhere;
+}
+.tv-heading h1 {
+  font-size: clamp(2.75rem, 6vw, 7rem);
+  letter-spacing: -0.04em;
+}
+.tv-pouring {
+  color: var(--tv-orange);
+  font-size: clamp(0.95rem, 1.5vw, 1.45rem);
+  margin-left: auto;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.tv-taps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  align-content: start;
+  gap: 0 clamp(2rem, 5vw, 6rem);
+}
+.tv-tap {
+  padding-block: clamp(1.25rem, 3vw, 3.2rem);
+  border-bottom: 1px solid var(--tv-rule);
+}
+.tv-tap h2 {
+  font-size: clamp(1.8rem, 3vw, 3.85rem);
+}
+.tv-tap p {
+  margin: 0.25rem 0 0.75rem;
+  font-size: clamp(1.05rem, 1.7vw, 2rem);
+  color: var(--tv-muted);
+}
+.tv-tap-details {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem clamp(0.75rem, 1.5vw, 1.5rem);
+  font-size: clamp(0.95rem, 1.35vw, 1.5rem);
+}
+.tv-tap-details strong {
+  color: var(--tv-orange);
+  font-size: clamp(1.4rem, 2.5vw, 2.85rem);
+}
+.tv-tap-details small {
+  font-size: 0.56em;
+  margin-left: 0.15em;
+}
+.tv-kicked {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.tv-empty {
+  padding: 2rem 0;
+  font-size: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+.tv-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  font-size: clamp(0.85rem, 1.15vw, 1.2rem);
+  color: var(--tv-muted);
+}
+.tv-tap-details,
+.tv-footer time {
+  font-family: 'DM Mono', monospace;
+}

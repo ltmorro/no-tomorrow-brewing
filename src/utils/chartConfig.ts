@@ -2,15 +2,15 @@ import type Highcharts from 'highcharts';
 
 /**
  * Design system colors for charts
- * These should match tailwind.config.mjs
+ * Civil Twilight chart palette
  */
 export const CHART_COLORS = {
-  background: '#161616',      // deep-space
-  pageBackground: '#0D0D0D',  // void-black
-  text: '#E8E6E1',            // stardust
-  accent: '#D4AF37',          // art-deco-brass
-  secondary: '#4B7F78',       // oxidized-copper
-  error: '#B84A4A',           // nebula-red
+  background: '#211E29',      // deep-space
+  pageBackground: '#211E29',  // void-black
+  text: '#F3EBD9',            // stardust
+  accent: '#F56600',          // art-deco-brass
+  secondary: '#94A9B8',       // oxidized-copper
+  error: '#F56600',           // nebula-red
 } as const;
 
 /**
@@ -23,7 +23,7 @@ export function getBaseChartOptions(height: number = 300): Highcharts.Options {
     chart: {
       backgroundColor: CHART_COLORS.background,
       style: {
-        fontFamily: '"Space Mono", monospace',
+        fontFamily: '"DM Mono", monospace',
       },
       height,
     },

@@ -1,0 +1,74 @@
+dialog.export {
+  width: min(92vw, 470px);
+  max-height: 94dvh;
+  margin: auto;
+  background: #f3ebd9;
+  color: #211e29;
+  font:
+    15px 'IBM Plex Sans',
+    sans-serif;
+  padding: 0;
+  border: 0;
+}
+.export::backdrop {
+  background: #080809ca;
+}
+.export > div {
+  padding: 14px 20px 22px;
+}
+.export header,
+.export-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.export h2 {
+  font:
+    700 26px 'Josefin Sans',
+    sans-serif;
+}
+.export header button {
+  font-size: 28px;
+  width: 44px;
+  height: 44px;
+}
+.export canvas {
+  display: block;
+  margin: 8px auto 16px;
+  max-width: 100%;
+  max-height: 56dvh;
+  width: auto;
+  height: auto;
+}
+.export p {
+  font-size: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  margin-bottom: 18px;
+}
+.export a {
+  text-decoration: underline;
+}
+.export-buttons button {
+  flex: auto;
+  min-height: 44px;
+  font-weight: bold;
+  border: 1px solid;
+  padding: 10px;
+}
+.export-buttons button:first-child {
+  background: #211e29;
+  color: #f3ebd9;
+}
+.export-buttons button:hover {
+  color: #211e29;
+  background: #f56600;
+}
+.export-buttons button:disabled {
+  opacity: 0.55;
+}
+.export [role='status']:not(:empty) {
+  margin-top: 12px;
+}

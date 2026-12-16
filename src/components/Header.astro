@@ -1,47 +1,156 @@
 ---
-// Normalize pathname - remove trailing slash for consistent comparison
-const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
-
-const navItems = [
-  { href: '/', label: 'Taproom' },
-  { href: '/mission-control', label: 'Mission Control' },
-  { href: '/library', label: 'The Library' },
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  ['/', 'Taproom'],
+  ['/mission-control', 'Mission Control'],
+  ['/library', 'The Library'],
 ];
-
-function isActive(href: string): boolean {
-  if (href === '/') {
-    return pathname === '/' || pathname === '';
-  }
-  // Check exact match or if pathname starts with href (for nested routes)
-  return pathname === href || pathname.startsWith(href + '/');
-}
 ---
 
-<header class="w-full border-b border-art-deco-brass/30 relative z-10 bg-void-black">
-  <nav class="max-w-6xl mx-auto px-8 py-6">
-    <ul class="flex justify-center gap-6 md:gap-10">
-      {navItems.map(({ href, label }) => (
-        <li>
-          <a
-            href={href}
-            class:list={[
-              'group relative font-sans uppercase font-light text-xs md:text-sm tracking-widest transition-colors whitespace-nowrap',
-              isActive(href)
-                ? 'text-art-deco-brass'
-                : 'text-stardust/70 hover:text-stardust',
-            ]}
-            aria-current={isActive(href) ? 'page' : undefined}
-          >
+<header class="mast">
+  <div class="shell">
+    <a href="/" class="mark" aria-label="No Tomorrow Brewing Co. home">
+      <img src="/favicon.svg" alt="" width="36" height="66" />
+      <span>No Tomorrow</span>
+    </a>
+    <nav aria-label="Main">
+      {
+        links.map(([href, label]) => (
+          <a href={href} aria-current={path === href ? 'page' : undefined}>
             {label}
-            <!-- Active indicator -->
-            {isActive(href) && (
-              <span class="absolute -bottom-2 left-0 right-0 flex flex-col items-center">
-                <span class="w-1 h-1 bg-art-deco-brass rotate-45" />
-              </span>
-            )}
           </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
+        ))
+      }
+    </nav>
+  </div>
 </header>
+
+<style>
+  .mast {
+    background: #211e29;
+    color: #f3ebd9;
+    border-bottom: 1px solid #f3ebd9;
+    position: relative;
+    z-index: 2;
+  }
+
+  .shell,
+  .mark,
+  nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .shell {
+    justify-content: space-between;
+    width: min(94%, 1440px);
+    min-height: 81px;
+    margin-inline: auto;
+  }
+
+  .mark,
+  nav {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 600;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .mark {
+    gap: 12px;
+    font-size: 22px;
+    letter-spacing: 0.23em;
+    white-space: nowrap;
+  }
+
+  .mark img {
+    width: 36px;
+    height: 66px;
+  }
+
+  nav {
+    gap: 48px;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+  }
+
+  nav a {
+    position: relative;
+    padding-block: 16px;
+    white-space: nowrap;
+  }
+
+  nav a:hover {
+    color: #f56600;
+  }
+
+  .mast a:focus-visible {
+    outline: 2px solid #f3ebd9;
+    outline-offset: 4px;
+  }
+
+  nav a[aria-current]::after {
+    position: absolute;
+    inset: auto 0 0;
+    width: 9px;
+    height: 9px;
+    margin-inline: auto;
+    border-radius: 50%;
+    background: #f56600;
+    content: '';
+  }
+
+  @media (min-width: 681px) and (max-width: 930px) {
+    .mark {
+      font-size: 18px;
+      letter-spacing: 0.14em;
+      gap: 10px;
+    }
+    nav {
+      font-size: 12px;
+      letter-spacing: 0.09em;
+    }
+  }
+  @media (max-width: 930px) {
+    nav {
+      gap: clamp(18px, 4vw, 36px);
+    }
+  }
+
+  @media (max-width: 680px) {
+    .shell {
+      flex-direction: column;
+      gap: 2px;
+      padding: 7px 0 8px;
+    }
+
+    .mark {
+      gap: 8px;
+      font-size: 18px;
+    }
+
+    .mark img {
+      width: 25px;
+      height: 46px;
+    }
+
+    nav {
+      width: 100%;
+      max-width: 400px;
+      justify-content: space-around;
+      gap: 8px;
+      font-size: clamp(10px, 3.3vw, 13px);
+      letter-spacing: 0.1em;
+    }
+
+    nav a {
+      padding-block: 12px 17px;
+    }
+
+    nav a[aria-current]::after {
+      width: 7px;
+      height: 7px;
+      bottom: 3px;
+    }
+  }
+</style>
