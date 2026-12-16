@@ -7,8 +7,8 @@ import Orbit, { inkFor } from './Orbit';
 import './export.css';
 
 type Props = { brew: Brew; kind: 'label' | 'sticker'; onClose: () => void };
-const dark = '#141313';
-const cream = '#f6eedb';
+const dark = '#211e29';
+const cream = '#f3ebd9';
 
 async function image(source: string | SVGElement) {
   const img = new Image();
@@ -32,11 +32,18 @@ async function render(canvas: HTMLCanvasElement, source: HTMLDivElement, brew: B
     label && image(qr),
     label && image(code),
     document.fonts.load('700 72px "Josefin Sans"'),
+    document.fonts.load('400 42px "DM Mono"'),
+    document.fonts.load('500 42px "IBM Plex Sans"'),
   ]);
   const ink = inkFor(brew.name);
   const text = (s: string, y: number, size: number, width = 984, color = cream, x = 540) => {
     ctx.fillStyle = color;
-    ctx.font = `700 ${size}px "Josefin Sans", sans-serif`;
+    ctx.font =
+      y === 1544 || y === 1166
+        ? `400 ${size}px "DM Mono", monospace`
+        : y >= 1041
+          ? `500 ${size}px "IBM Plex Sans", sans-serif`
+          : `700 ${size}px "Josefin Sans", sans-serif`;
     ctx.textAlign = 'center';
     ctx.fillText(s, x, y, width);
   };
@@ -44,9 +51,9 @@ async function render(canvas: HTMLCanvasElement, source: HTMLDivElement, brew: B
   ctx.fillRect(0, 0, 1080, canvas.height);
   ctx.drawImage(logo, 477, 24, 126, 126);
   text('NO TOMORROW BREWING CO.', 202, 44, 900);
-  ctx.drawImage(art, 112, 194, 856, 654);
-  text(brew.name.toUpperCase(), 929, 116, 980, ink);
-  text(`${brew.style}   /   ${brew.abv}% ABV`, 1011, 47);
+  ctx.drawImage(art, 0, 228, 1080, 675);
+  text(brew.name.toUpperCase(), 983, 90, 980, ink);
+  text(`${brew.style}   /   ${brew.abv}% ABV`, 1041, 42);
   if (!label || !matrix || !bars) return;
   ctx.fillStyle = cream;
   ctx.fillRect(0, 1080, 1080, 540);

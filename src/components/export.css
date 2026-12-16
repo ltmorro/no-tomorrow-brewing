@@ -2,10 +2,10 @@ dialog.export {
   width: min(92vw, 470px);
   max-height: 94dvh;
   margin: auto;
-  background: #f6eedb;
-  color: #141313;
+  background: #f3ebd9;
+  color: #211e29;
   font:
-    15px Arial,
+    15px 'IBM Plex Sans',
     sans-serif;
   padding: 0;
   border: 0;
@@ -59,12 +59,12 @@ dialog.export {
   padding: 10px;
 }
 .export-buttons button:first-child {
-  background: #141313;
-  color: #f6eedb;
+  background: #211e29;
+  color: #f3ebd9;
 }
 .export-buttons button:hover {
-  color: #141313;
-  background: #ff793d;
+  color: #211e29;
+  background: #f56600;
 }
 .export-buttons button:disabled {
   opacity: 0.55;

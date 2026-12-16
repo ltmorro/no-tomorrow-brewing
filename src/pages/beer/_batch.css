@@ -1,10 +1,10 @@
 .batch-page {
-  --batch-dark: #171617;
-  --batch-paper: #f6eedb;
-  --batch-orange: #ff793d;
+  --batch-dark: #211e29;
+  --batch-paper: #f3ebd9;
+  --batch-orange: #f56600;
   background: var(--batch-paper);
   color: var(--batch-dark);
-  font-family: Arial, sans-serif;
+  font-family: 'IBM Plex Sans', sans-serif;
 }
 
 .batch-container {
@@ -38,7 +38,7 @@
 
 .batch-poster {
   align-self: stretch;
-  background: #141313;
+  background: #211e29;
   display: grid;
   align-items: center;
   min-width: 0;
@@ -131,7 +131,7 @@
   background: transparent;
   color: var(--batch-dark);
   font:
-    800 0.7rem/1.2 Arial,
+    800 0.7rem/1.2 'IBM Plex Sans',
     sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -233,4 +233,25 @@
 .batch-history-chart {
   background: var(--batch-dark);
   padding: clamp(5px, 2vw, 24px);
+}
+.batch-metrics dd,
+.batch-trail span {
+  font-family: 'DM Mono', monospace;
+  font-weight: 400;
+}
+.batch-headline h1,
+.batch-notes h2 {
+  text-transform: none;
+}
+.batch-hero {
+  border: 0;
+  gap: 3vw;
+}
+.batch-headline {
+  border: 0;
+  padding: 1rem 0;
+}
+.batch-poster {
+  background: none;
+  aspect-ratio: auto;
 }

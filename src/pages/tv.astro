@@ -2,7 +2,6 @@
 import '../styles/globals.css';
 import '../styles/tv.css';
 import TvDashboard from '../components/TvDashboard';
-import logo from '../assets/no-tomorrow-logo.svg';
 ---
 
 <!doctype html>
@@ -17,7 +16,7 @@ import logo from '../assets/no-tomorrow-logo.svg';
   </head>
   <body class="tv-page">
     <main>
-      <TvDashboard client:load logoUrl={logo.src} />
+      <TvDashboard client:load logoUrl="/favicon.svg" />
     </main>
   </body>
 </html>

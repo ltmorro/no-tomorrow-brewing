@@ -11,8 +11,8 @@ interface Props {
   tiltSheetId?: string;
 }
 
-const gravityColor = '#ff793d';
-const temperatureColor = '#f6eedb';
+const gravityColor = '#f56600';
+const temperatureColor = '#94a9b8';
 
 export default function BatchHistory({ name, tiltSheetId }: Props) {
   const [readings, setReadings] = useState<TiltReading[]>([]);
@@ -43,8 +43,8 @@ export default function BatchHistory({ name, tiltSheetId }: Props) {
   const options = getFermentationChartOptions(gravity, temperature, 320);
   options.chart = {
     ...options.chart,
-    backgroundColor: '#171617',
-    style: { fontFamily: 'Arial, sans-serif' },
+    backgroundColor: '#211e29',
+    style: { fontFamily: "DM Mono, monospace" },
   };
   options.xAxis = {
     ...options.xAxis,

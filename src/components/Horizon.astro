@@ -1,0 +1,201 @@
+---
+// Displace the ridgelines at several scales for a torn-paper edge.
+const noise = (n: number) => {
+  const v = Math.sin(n * 83.191) * 17693.26;
+  return v - Math.floor(v);
+};
+type Point = [number, number];
+function trace(points: Point[], seed: number, roughness = 1) {
+  function line([x, y]: Point, [u, v]: Point, idx: number): string {
+    if (Math.abs(u - x) < 3) return ' L' + Math.round(u) + ' ' + Math.round(v);
+    const mid: Point = [
+      (x + u) / 2,
+      (y + v) / 2 + (noise(idx) - 0.5) * Math.sqrt(Math.abs(u - x)) * roughness,
+    ];
+    return line([x, y], mid, idx * 2) + line(mid, [u, v], idx * 2 + 1);
+  }
+  return (
+    'M' +
+    points[0].join(' ') +
+    points
+      .slice(1)
+      .map((pt, i) => line(points[i], pt, seed + i))
+      .join('')
+  );
+}
+const stars = Array.from({ length: 60 }, (_, i) => [
+  noise(i + 51) * 1024,
+  noise(i + 341) * 336,
+  0.4 + noise(i + 95) * 1.05,
+]);
+const ripples = Array.from({ length: 31 }, (_, i) => {
+  const y = 447 + i * 2.32;
+  const x = 678 + noise(i + 98) * 20 - 10;
+  const w = (14 + noise(182 + i) ** 3 * 108) * (1 - i / 42);
+  return `M${x - w} ${y} l${w * 0.8} -1.6 ${w * 1.3} 1.5 -${w} 1.9 -${w * 0.9} 1Z`;
+});
+---
+
+<svg
+  aria-hidden="true"
+  viewBox="0 0 1024 520"
+  preserveAspectRatio="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <rect width="1024" height="520" fill="#211e29"></rect>
+  {
+    stars.map(
+      ([x, y, r]) =>
+        (x > 555 || y < 49 || y > 291) && <circle cx={x} cy={y} r={r} fill="#f3ebd9" opacity=".84" />,
+    )
+  }
+  <defs><clipPath id="skyline"><rect x="558" y="0" width="466" height="520"></rect></clipPath></defs>
+  <g class="orbit"
+    ><g transform="rotate(-18 717 204)">
+      <ellipse cx="717" cy="204" rx="299" ry="106" stroke="#f3ebd9" stroke-width=".95" fill="none"
+      ></ellipse>
+      <circle cx="886" cy="116.5" r="5.6" fill="#f3ebd9"></circle></g
+    >
+  </g>
+  <circle cx="766" cy="311" r="165" fill="#f56600"></circle>
+  <path
+    fill="#9692a8"
+    d={trace(
+      [
+        [0, 339],
+        [29, 333],
+        [157, 359],
+        [216, 351],
+        [280, 365],
+        [390, 352],
+        [426, 405],
+        [0, 425],
+      ],
+      11,
+    )}></path>
+  <path
+    fill="#94a9b8"
+    d={trace(
+      [
+        [0, 398],
+        [185, 375],
+        [277, 360],
+        [315, 354],
+        [414, 333],
+        [485, 346],
+        [567, 315],
+        [608, 327],
+        [640, 323],
+        [742, 349],
+        [870, 326],
+        [1024, 255],
+      ],
+      46,
+    ) + 'V478H0Z'}></path>
+  <path
+    fill="#686782"
+    d={trace(
+      [
+        [0, 350],
+        [154, 357],
+        [231, 384],
+        [319, 392],
+        [432, 376],
+        [528, 388],
+        [591, 369],
+        [661, 375],
+        [744, 350],
+        [840, 364],
+        [1024, 395],
+      ],
+      104,
+    ) + 'V455H0Z'}></path>
+  <path
+    fill="#465775"
+    d={trace(
+      [
+        [470, 449],
+        [614, 396],
+        [684, 373],
+        [754, 345],
+        [801, 323],
+        [865, 276],
+        [903, 273],
+        [955, 286],
+        [1024, 310],
+      ],
+      73,
+    ) + 'V459H470Z'}></path>
+  <path
+    fill="#444059"
+    d={trace(
+      [
+        [0, 373],
+        [68, 366],
+        [149, 386],
+        [240, 390],
+        [295, 384],
+        [402, 410],
+        [572, 426],
+        [718, 451],
+      ],
+      88,
+    ) + 'H0Z'}></path>
+  <path fill="#94a9b8" d="M0 439H1024V520H0Z"></path>
+  <path fill="#f9842e" d={ripples.join(' ')}></path>
+  <path
+    fill="#211e29"
+    d={trace(
+      [
+        [393, 450],
+        [542, 434],
+        [615, 415],
+        [739, 381],
+        [781, 392],
+        [865, 370],
+        [949, 345],
+        [1024, 354],
+      ],
+      125,
+    ) + 'V520H673L949 446Z'}></path>
+  <path
+    fill="#211e29"
+    d={trace(
+      [
+        [0, 422],
+        [61, 430],
+        [152, 414],
+        [223, 422],
+        [315, 455],
+        [390, 463],
+        [511, 487],
+        [669, 520],
+      ],
+      158,
+    ) + 'H0Z'}></path>
+  <path
+    fill="#211e29"
+    d={trace(
+      [
+        [676, 520],
+        [763, 493],
+        [821, 489],
+        [862, 468],
+        [921, 456],
+        [1024, 419],
+      ],
+      199,
+    ) + 'V520Z'}></path>
+</svg>
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  @media (min-width: 681px) {
+    .orbit {
+      clip-path: url(#skyline);
+    }
+  }
+</style>

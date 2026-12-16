@@ -1,12 +1,12 @@
 .mission {
-  --mission-ink: #f6eedb;
-  --mission-muted: #bcb2a4;
-  --mission-accent: #ff793d;
-  --mission-rule: #514742;
-  background: #171617;
+  --mission-ink: #f3ebd9;
+  --mission-muted: #94a9b8;
+  --mission-accent: #f56600;
+  --mission-rule: #554e5c;
+  background: #211e29;
   color: var(--mission-ink);
   font:
-    1rem/1.5 Arial,
+    1rem/1.5 'IBM Plex Sans',
     sans-serif;
 }
 .mission-shell {
@@ -17,7 +17,7 @@
 .mission h1,
 .mission h2,
 .mission h3 {
-  font-family: 'Josefin Sans Variable', 'Josefin Sans', Arial, sans-serif;
+  font-family: 'Josefin Sans Variable', 'Josefin Sans', 'IBM Plex Sans', sans-serif;
   font-weight: 700;
   line-height: 1.05;
   margin: 0;
@@ -63,7 +63,7 @@
   border-left: 1px solid var(--mission-rule);
 }
 .mission-summary dd {
-  font-family: 'Josefin Sans Variable', 'Josefin Sans', Arial, sans-serif;
+  font-family: 'Josefin Sans Variable', 'Josefin Sans', 'IBM Plex Sans', sans-serif;
   font-size: clamp(2rem, 4vw, 3.35rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -119,7 +119,7 @@
   margin-top: 0.35rem;
 }
 .mission-metrics > div:first-child dd:first-of-type {
-  color: var(--mission-accent);
+  color: var(--mission-ink);
 }
 .mission-metrics dd small {
   margin-left: 0.2em;
@@ -167,7 +167,7 @@
 }
 .mission-chart-empty p {
   padding: 0.55rem 0.8rem;
-  background: #171617;
+  background: #211e29;
   color: var(--mission-muted);
 }
 .mission-soundtrack {
@@ -213,4 +213,10 @@
   .mission-metrics > div:nth-child(n + 3) {
     border-top: 1px solid var(--mission-rule);
   }
+}
+.mission .mission-metrics dd,
+.mission .mission-timestamp,
+.mission .mission-summary dd {
+  font-family: 'DM Mono', monospace;
+  font-weight: 400;
 }

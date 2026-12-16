@@ -1,11 +1,11 @@
 .library-page {
-  --library-ink: #171617;
+  --library-ink: #211e29;
   --library-muted: #5e5145;
-  --library-accent: #9e401d;
+  --library-accent: #522d80;
   --library-rule: #c3b29b;
-  background: #f6eedb;
+  background: #f3ebd9;
   color: var(--library-ink);
-  font-family: Arial, sans-serif;
+  font-family: 'IBM Plex Sans', sans-serif;
   min-height: 70vh;
 }
 
@@ -164,7 +164,7 @@
 
 .library-label > div {
   font:
-    400 1rem/1.5 Arial,
+    400 1rem/1.5 'IBM Plex Sans',
     sans-serif;
   letter-spacing: normal;
   text-transform: none;
@@ -181,7 +181,7 @@
 }
 
 .library-actions .library-detail:hover {
-  color: #f6eedb;
+  color: #f3ebd9;
   background: var(--library-accent);
   border-color: var(--library-accent);
   text-decoration: none;
@@ -220,4 +220,12 @@
     padding-inline: 0.3rem;
     font-size: 0.82rem;
   }
+}
+.library-strength,
+.library-date {
+  font-family: 'DM Mono', monospace;
+  font-weight: 400;
+}
+.library-intro h1 {
+  text-transform: none;
 }

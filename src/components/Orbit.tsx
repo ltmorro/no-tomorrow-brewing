@@ -1,135 +1,163 @@
+// All sleeves share a 720 × 450 trim and a horizon 300 units from the top.
+const plum = '#211e29',
+  paper = '#f3ebd9',
+  blue = '#94a9b8',
+  sun = '#f56600',
+  purple = '#522d80';
+const series = [
+  'Solar Flare',
+  'Event Horizon',
+  'Gemini Hazy',
+  'Singularity',
+  'Gravity Well',
+  'Cosmic Dust',
+  'Nebula Haze',
+  'Supernova',
+];
+function edition(name: string) {
+  const index = series.indexOf(name);
+  return index >= 0
+    ? index
+    : Array.from(name).reduce((v, c) => (31 * v + c.charCodeAt(0)) >>> 0, 0) % series.length;
+}
 export function inkFor(name: string) {
-  if (name === 'Event Horizon') return '#ff7136';
-  if (name === 'Solar Flare') return '#ffc64b';
-  return ['#e8accc', '#9dc6fa', '#bfa0fb', '#afd99e', '#ef926b'][hash(name) % 5];
+  return [sun, paper, blue, paper, blue, blue, paper, sun][edition(name)];
 }
-
-function hash(name: string) {
-  return Array.from(name).reduce((n, c) => (31 * n + c.charCodeAt(0)) >>> 0, 0);
-}
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 export default function Orbit({ name, prefix = 'poster-' }: { name: string; prefix?: string }) {
-  const solar = name === 'Solar Flare';
-  const angle = solar || name === 'Event Horizon' ? 0 : (hash(name) % 32) - 8;
-  const orange = inkFor(name);
-  const range = (n: number) => Array.from({ length: n }, (_, i) => i);
-
-  const white = '#f6eedb';
-  const dark = '#141313';
-  const stars = [
-    [98, 157, 14],
-    [565, 115, 24],
-    [455, 472, 17],
-    [172, 454, 11],
-    [648, 273, 10],
-    [260, 63, 7],
-    [142, 317, 5],
-    [522, 414, 6],
-    [398, 47, 10],
-    [81, 397, 7],
-  ];
+  const n = edition(name);
+  const background = [paper, plum, blue, paper, plum, plum, blue, paper][n];
+  const rule = background === paper ? plum : paper;
   return (
     <svg
-      width="720"
-      height="550"
-      style={{ display: 'block', width: '100%', height: 'auto' }}
-      viewBox="0 0 720 550"
-      fill="none"
-      aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 720 450"
+      width="1440"
+      height="900"
+      style={{ display: 'block', width: '100%', height: 'auto' }}
+      aria-hidden="true"
     >
-      <g transform={`rotate(${angle} 362 272)`}>
-        <defs>
-          <clipPath id={prefix + 'disc'}>
-            <circle cx="362" cy="272" r="174" />
-          </clipPath>
-          <clipPath id={prefix + 'horizon'}>
-            <rect x="-388" y="0" width="776" height="125" />
-          </clipPath>
-          <pattern
-            id={prefix + 'hatch'}
-            width="4"
-            height="4"
-            patternUnits="userSpaceOnUse"
-            patternTransform="rotate(40)"
-          >
-            <path d="M0 0V4" stroke={white} strokeWidth="2" />
-          </pattern>
-        </defs>
-        {range(150).map((i) => (
-          <circle
-            key={i}
-            cx={18 + ((i * 91.75) % 680)}
-            cy={34 + ((i * i * 12.21) % 480)}
-            r={i % 4 === 0 ? 1.3 : 0.75}
-            fill={white}
-            opacity={0.28 + (i % 7) / 11}
-          />
-        ))}
-        {stars.map(([x, y, r]) => (
+      <defs>
+        <filter id={prefix + 'noise'} x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <radialGradient id={prefix + 'corona'}>
+          <stop offset=".79" stopColor={sun} />
+          <stop offset=".812" stopColor={sun} stopOpacity=".48" />
+          <stop offset=".88" stopColor={sun} stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="720" height="450" fill={background} />
+      {n === 0 && (
+        <>
+          <path fill={sun} d="M132 300A210 210 0 0 1 552 300Z" />
+          <g fill="none" stroke={plum} strokeWidth="1.6">
+            <path d="M132 300C136 124 352 -34 562 50M132 300C149 154 330 47 492 121M132 300Q180 164 304 122" />
+          </g>
+          <circle cx="562" cy="50" r="5" fill={purple} />
+        </>
+      )}
+      {n === 1 && (
+        <>
+          <circle cx="353" cy="230" r="195" fill={`url(#${prefix}corona)`} />
+          <circle cx="350" cy="230" r="158" fill={sun} />
+          <circle cx="346" cy="231" r="157" fill={plum} />
           <path
-            key={x}
-            transform={`translate(${x} ${y}) scale(${r / 20})`}
-            d="M0 -24Q2 -2 17 0Q2 2 0 24Q-2 2 -17 0Q-2 -2 0 -24"
-            fill={white}
+            d="M202 294C3 389 103 404 360 253S821 -27 488 134"
+            fill="none"
+            stroke={paper}
+            strokeWidth="1.65"
           />
-        ))}
-        <circle cx="362" cy="272" r="219" stroke={white} opacity=".43" strokeDasharray="2 6" />
-        <g transform="translate(362 272) rotate(-23)">
-          {range(8).map((i) => (
+        </>
+      )}
+      {n === 2 && (
+        <>
+          <circle cx="295" cy="189" r="135" fill={paper} />
+          <circle cx="425" cy="231" r="135" fill={plum} />
+          <path d="M328 100A135 135 0 0 1 392 320 135 135 0 0 1 328 100" fill={purple} />
+          <ellipse
+            cx="360"
+            cy="210"
+            rx="295"
+            ry="46"
+            transform="rotate(17 360 210)"
+            fill="none"
+            stroke={paper}
+            strokeWidth="2"
+          />
+        </>
+      )}
+      {n === 3 && (
+        <>
+          <path d="M237 300a123 123 0 0 1 246 0Z" fill={sun} />
+          <path d="M90 300a270 270 0 0 1 540 0" fill="none" stroke={blue} strokeWidth="2" />
+          <circle cx="555" cy="113" r="10" fill={plum} />
+        </>
+      )}
+      {n === 4 && (
+        <>
+          <circle cx="355" cy="200" r="144" fill={blue} />
+          <circle cx="385" cy="187" r="146" fill={plum} />
+          {range(9).map((i) => (
             <ellipse
               key={i}
-              rx={260 + i * 16}
-              ry={58 + i * 6}
-              stroke={white}
-              strokeWidth={i === 1 ? 2 : 1}
-              opacity={i === 7 ? 0.45 : 0.8}
+              cx="367"
+              cy={288 + i * 7}
+              rx={258 - i * 19}
+              ry={64 - i * 5}
+              fill="none"
+              stroke={paper}
             />
           ))}
-        </g>
-        <circle cx="362" cy="272" r="175" fill={orange} />
-        <g clipPath={`url(#${prefix}disc)`}>
-          {solar
-            ? range(54).map((i) => (
-                <path
-                  key={i}
-                  d="M362 272L357 85H367Z"
-                  transform={`rotate(${(i * 360) / 54} 362 272)`}
-                  fill={dark}
-                />
-              ))
-            : range(37).map((i) => (
-                <path
-                  key={i}
-                  d={`M155 ${100 + i * 9.5}q207 ${-2 + i * 0.75} 414 0`}
-                  stroke={dark}
-                  strokeWidth={0.5 + i * 0.21}
-                  transform="rotate(-23 362 272)"
-                />
-              ))}
-          <circle cx={solar ? 362 : 379} cy={solar ? 272 : 282} r={solar ? 125 : 147} fill={dark} />
-          {solar ? (
-            <circle cx="362" cy="272" r="116" fill={orange} />
-          ) : (
-            <circle cx="363" cy="272" r="174" stroke={orange} strokeWidth="4" />
-          )}
-        </g>
-        <g transform="translate(362 272) rotate(-23)" clipPath={`url(#${prefix}horizon)`}>
-          {range(8).map((i) => (
-            <ellipse
+        </>
+      )}
+      {n === 5 && (
+        <>
+          <circle cx="352" cy="198" r="122" fill={purple} />
+          {range(180).map((i) => (
+            <circle
               key={i}
-              rx={260 + i * 16}
-              ry={58 + i * 6}
-              stroke={i === 1 || i === 2 ? orange : white}
-              strokeWidth={i === 1 ? 9 : i === 2 ? 4 : 1.3}
+              cx={350 + Math.sin(i * 3) * i * 1.8}
+              cy={222 + Math.cos(2 * i) * i}
+              r={1 + (i % 4)}
+              fill={i % 5 ? paper : sun}
             />
           ))}
-        </g>
-        <circle cx="584" cy="365" r="38" fill={dark} stroke={white} />
-        <circle cx="584" cy="365" r="37" fill={`url(#${prefix}hatch)`} />
-        <circle cx="177" cy="111" r="18" fill={orange} />
-        <circle cx="90" cy="446" r="5" fill={white} />
-      </g>
+        </>
+      )}
+      {n === 6 && (
+        <>
+          <path d="M160 300a200 200 0 0 1 400 0Z" fill={plum} />
+          {range(13).map((i) => (
+            <path key={i} d={`M80 ${292 - i * 11}h560`} stroke={blue} strokeWidth={9 - i * 0.65} />
+          ))}
+          <circle cx="502" cy="114" r="56" fill={paper} />
+        </>
+      )}
+      {n === 7 && (
+        <>
+          {range(68).map((i) => (
+            <path
+              key={i}
+              d={`M360 188v-${110 + (i % 5) * 13}`}
+              transform={`rotate(${(i * 360) / 68} 360 188)`}
+              stroke={sun}
+              strokeWidth="3"
+            />
+          ))}
+          <circle cx="360" cy="188" r="82" fill={plum} />
+        </>
+      )}
+      <path d="M0 300H720" stroke={rule} strokeWidth="2" />
+      <rect
+        width="720"
+        height="450"
+        filter={`url(#${prefix}noise)`}
+        opacity=".17"
+        style={{ mixBlendMode: 'overlay' }}
+      />
     </svg>
   );
 }

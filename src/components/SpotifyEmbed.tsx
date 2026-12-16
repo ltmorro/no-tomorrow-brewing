@@ -17,9 +17,9 @@ export default function SpotifyEmbed({
     <div
       style={{
         padding: '18px',
-        background: '#171617',
-        color: '#f6eedb',
-        fontFamily: 'Arial, sans-serif',
+        background: '#211e29',
+        color: '#f3ebd9',
+        fontFamily: "IBM Plex Sans, sans-serif",
       }}
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -30,8 +30,8 @@ export default function SpotifyEmbed({
           aria-expanded={playing}
         >
           <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-            <circle cx="13" cy="13" r="12" fill="#ff793d" />
-            <path d={playing ? 'M8 12h10v2H8z' : 'M10 7l9 6-9 6z'} fill="#171617" />
+            <circle cx="13" cy="13" r="12" fill="#f56600" />
+            <path d={playing ? 'M8 12h10v2H8z' : 'M10 7l9 6-9 6z'} fill="#211e29" />
           </svg>
           {playing ? 'Close player' : title}
         </button>

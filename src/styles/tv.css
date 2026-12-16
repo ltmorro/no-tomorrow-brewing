@@ -1,12 +1,12 @@
 .tv-page {
-  --tv-cream: #f6eedb;
-  --tv-orange: #ff793d;
-  --tv-muted: #c2b7aa;
-  --tv-rule: #514742;
-  background: #171617;
+  --tv-cream: #f3ebd9;
+  --tv-orange: #f56600;
+  --tv-muted: #94a9b8;
+  --tv-rule: #554e5c;
+  background: #211e29;
   color: var(--tv-cream);
   font:
-    1rem/1.4 Arial,
+    1rem/1.4 'IBM Plex Sans',
     sans-serif;
 }
 .tv-dashboard {
@@ -30,7 +30,7 @@
 .tv-heading h1,
 .tv-tap h2 {
   margin: 0;
-  font-family: 'Josefin Sans', Arial, sans-serif;
+  font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
   font-weight: 700;
   text-transform: uppercase;
   line-height: 1.03;
@@ -98,4 +98,8 @@
   padding-top: 1.5rem;
   font-size: clamp(0.85rem, 1.15vw, 1.2rem);
   color: var(--tv-muted);
+}
+.tv-tap-details,
+.tv-footer time {
+  font-family: 'DM Mono', monospace;
 }

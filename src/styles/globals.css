@@ -504,16 +504,16 @@
   font-display: swap;
 }
 body {
-  background: #141313;
-  color: #f6eedb;
+  background: #211e29;
+  color: #f3ebd9;
 }
 .shell {
   width: min(88%, 1240px);
   margin-inline: auto;
 }
 .colophon {
-  background: #141313;
-  color: #f6eedb;
+  background: #211e29;
+  color: #f3ebd9;
 }
 .colophon .shell {
   display: flex;
@@ -527,15 +527,15 @@ body {
 .colophon a {
   margin-left: auto;
   font:
-    15px Arial,
+    15px 'IBM Plex Sans',
     sans-serif;
-  color: #ded4c4;
+  color: #f3ebd9;
 }
 .colophon a:hover {
   text-decoration: underline;
 }
 :focus-visible {
-  outline: 3px solid #ee6625;
+  outline: 3px solid #f56600;
   outline-offset: 4px;
 }
 @media (max-width: 700px) {
@@ -556,4 +556,28 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 100 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Mono';
+  src: url('@fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --plum: #211e29;
+  --paper: #f3ebd9;
+  --blue: #94a9b8;
+  --solar: #f56600;
+  --lunar: #522d80;
+}
+::selection {
+  color: var(--paper);
+  background: var(--lunar);
 }

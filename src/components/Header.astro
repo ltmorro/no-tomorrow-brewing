@@ -2,16 +2,16 @@
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
   ['/', 'Taproom'],
-  ['/library', 'The Library'],
   ['/mission-control', 'Mission Control'],
+  ['/library', 'The Library'],
 ];
 ---
 
 <header class="mast">
   <div class="shell">
     <a href="/" class="mark" aria-label="No Tomorrow Brewing Co. home">
-      <img src="/favicon.svg" alt="" width="34" height="62" />
-      <span>No Tomorrow<small>Brewing Co.</small></span>
+      <img src="/favicon.svg" alt="" width="36" height="66" />
+      <span>No Tomorrow</span>
     </a>
     <nav aria-label="Main">
       {
@@ -24,86 +24,133 @@ const links = [
     </nav>
   </div>
 </header>
+
 <style>
   .mast {
-    background: #141313;
-    color: #f6eedb;
-    border-bottom: 1px solid #fff2;
+    background: #211e29;
+    color: #f3ebd9;
+    border-bottom: 1px solid #f3ebd9;
     position: relative;
     z-index: 2;
   }
+
   .shell,
   .mark,
   nav {
     display: flex;
     align-items: center;
   }
+
   .shell {
     justify-content: space-between;
-    min-height: 96px;
+    width: min(94%, 1440px);
+    min-height: 81px;
+    margin-inline: auto;
   }
+
+  .mark,
+  nav {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 600;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
   .mark {
     gap: 12px;
-    font: 700 22px/1 'Josefin Sans';
-    text-transform: uppercase;
-    letter-spacing: 0.035em;
+    font-size: 22px;
+    letter-spacing: 0.23em;
+    white-space: nowrap;
   }
+
   .mark img {
-    height: 61px;
-    width: 34px;
+    width: 36px;
+    height: 66px;
   }
-  small {
-    display: block;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.38em;
-    text-align: center;
-    margin-top: 6px;
-  }
+
   nav {
-    gap: clamp(26px, 3.5vw, 65px);
-    font: 600 16px/1 'Josefin Sans';
+    gap: 48px;
+    font-size: 14px;
+    letter-spacing: 0.18em;
   }
+
   nav a {
-    padding: 16px 0;
     position: relative;
+    padding-block: 16px;
+    white-space: nowrap;
   }
-  nav a:hover,
-  nav a[aria-current] {
-    color: #ff854b;
+
+  nav a:hover {
+    color: #f56600;
   }
-  nav a[aria-current]:after {
-    content: '';
+
+  .mast a:focus-visible {
+    outline: 2px solid #f3ebd9;
+    outline-offset: 4px;
+  }
+
+  nav a[aria-current]::after {
     position: absolute;
-    inset: auto 0 6px;
-    height: 2px;
-    background: currentColor;
+    inset: auto 0 0;
+    width: 9px;
+    height: 9px;
+    margin-inline: auto;
+    border-radius: 50%;
+    background: #f56600;
+    content: '';
   }
+
+  @media (min-width: 681px) and (max-width: 930px) {
+    .mark {
+      font-size: 18px;
+      letter-spacing: 0.14em;
+      gap: 10px;
+    }
+    nav {
+      font-size: 12px;
+      letter-spacing: 0.09em;
+    }
+  }
+  @media (max-width: 930px) {
+    nav {
+      gap: clamp(18px, 4vw, 36px);
+    }
+  }
+
   @media (max-width: 680px) {
     .shell {
       flex-direction: column;
-      padding-top: 13px;
+      gap: 2px;
+      padding: 7px 0 8px;
     }
+
     .mark {
-      font-size: 17px;
       gap: 8px;
+      font-size: 18px;
     }
+
     .mark img {
-      height: 44px;
       width: 25px;
+      height: 46px;
     }
-    small {
-      font-size: 9px;
-      margin-top: 3px;
-    }
+
     nav {
-      justify-content: space-between;
       width: 100%;
-      gap: 4px;
-      font-size: 14px;
+      max-width: 400px;
+      justify-content: space-around;
+      gap: 8px;
+      font-size: clamp(10px, 3.3vw, 13px);
+      letter-spacing: 0.1em;
     }
-    nav a[aria-current]:after {
-      bottom: 0;
+
+    nav a {
+      padding-block: 12px 17px;
+    }
+
+    nav a[aria-current]::after {
+      width: 7px;
+      height: 7px;
+      bottom: 3px;
     }
   }
 </style>

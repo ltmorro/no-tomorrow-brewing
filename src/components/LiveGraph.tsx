@@ -18,22 +18,22 @@ export default function LiveGraph({ readings, brewName, loading = false }: Props
   const filtered = sortReadingsChronologically(filterReadingsByDays(readings, 14));
   const { gravityData, tempData } = prepareChartData(filtered);
   const options = getFermentationChartOptions(gravityData, tempData, 300);
-  const colors = ['#ff793d', '#f6eedb'];
+  const colors = ['#f56600', '#94a9b8'];
 
   options.chart = {
     ...options.chart,
     backgroundColor: 'transparent',
-    style: { fontFamily: 'Arial, sans-serif' },
+    style: { fontFamily: "DM Mono, monospace" },
   };
   options.legend = { enabled: false };
-  options.xAxis = { ...options.xAxis, lineColor: '#574b42', tickColor: '#574b42' };
+  options.xAxis = { ...options.xAxis, lineColor: '#554e5c', tickColor: '#554e5c' };
   options.yAxis = (options.yAxis as Highcharts.YAxisOptions[]).map((axis, index) => ({
     ...axis,
     title: { text: undefined },
     labels: { ...axis.labels, style: { color: colors[index] } },
     gridLineColor: '#3a302b',
     gridLineWidth: index === 0 ? 1 : 0,
-    lineColor: '#574b42',
+    lineColor: '#554e5c',
   }));
   options.series = [
     {
