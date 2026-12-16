@@ -1,47 +1,109 @@
 ---
-// Normalize pathname - remove trailing slash for consistent comparison
-const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
-
-const navItems = [
-  { href: '/', label: 'Taproom' },
-  { href: '/mission-control', label: 'Mission Control' },
-  { href: '/library', label: 'The Library' },
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  ['/', 'Taproom'],
+  ['/library', 'The Library'],
+  ['/mission-control', 'Mission Control'],
 ];
-
-function isActive(href: string): boolean {
-  if (href === '/') {
-    return pathname === '/' || pathname === '';
-  }
-  // Check exact match or if pathname starts with href (for nested routes)
-  return pathname === href || pathname.startsWith(href + '/');
-}
 ---
 
-<header class="w-full border-b border-art-deco-brass/30 relative z-10 bg-void-black">
-  <nav class="max-w-6xl mx-auto px-8 py-6">
-    <ul class="flex justify-center gap-6 md:gap-10">
-      {navItems.map(({ href, label }) => (
-        <li>
-          <a
-            href={href}
-            class:list={[
-              'group relative font-sans uppercase font-light text-xs md:text-sm tracking-widest transition-colors whitespace-nowrap',
-              isActive(href)
-                ? 'text-art-deco-brass'
-                : 'text-stardust/70 hover:text-stardust',
-            ]}
-            aria-current={isActive(href) ? 'page' : undefined}
-          >
+<header class="mast">
+  <div class="shell">
+    <a href="/" class="mark" aria-label="No Tomorrow Brewing Co. home">
+      <img src="/favicon.svg" alt="" width="34" height="62" />
+      <span>No Tomorrow<small>Brewing Co.</small></span>
+    </a>
+    <nav aria-label="Main">
+      {
+        links.map(([href, label]) => (
+          <a href={href} aria-current={path === href ? 'page' : undefined}>
             {label}
-            <!-- Active indicator -->
-            {isActive(href) && (
-              <span class="absolute -bottom-2 left-0 right-0 flex flex-col items-center">
-                <span class="w-1 h-1 bg-art-deco-brass rotate-45" />
-              </span>
-            )}
           </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
+        ))
+      }
+    </nav>
+  </div>
 </header>
+<style>
+  .mast {
+    background: #141313;
+    color: #f6eedb;
+    border-bottom: 1px solid #fff2;
+    position: relative;
+    z-index: 2;
+  }
+  .shell,
+  .mark,
+  nav {
+    display: flex;
+    align-items: center;
+  }
+  .shell {
+    justify-content: space-between;
+    min-height: 96px;
+  }
+  .mark {
+    gap: 12px;
+    font: 700 22px/1 'Josefin Sans';
+    text-transform: uppercase;
+    letter-spacing: 0.035em;
+  }
+  .mark img {
+    height: 61px;
+    width: 34px;
+  }
+  small {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.38em;
+    text-align: center;
+    margin-top: 6px;
+  }
+  nav {
+    gap: clamp(26px, 3.5vw, 65px);
+    font: 600 16px/1 'Josefin Sans';
+  }
+  nav a {
+    padding: 16px 0;
+    position: relative;
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    color: #ff854b;
+  }
+  nav a[aria-current]:after {
+    content: '';
+    position: absolute;
+    inset: auto 0 6px;
+    height: 2px;
+    background: currentColor;
+  }
+  @media (max-width: 680px) {
+    .shell {
+      flex-direction: column;
+      padding-top: 13px;
+    }
+    .mark {
+      font-size: 17px;
+      gap: 8px;
+    }
+    .mark img {
+      height: 44px;
+      width: 25px;
+    }
+    small {
+      font-size: 9px;
+      margin-top: 3px;
+    }
+    nav {
+      justify-content: space-between;
+      width: 100%;
+      gap: 4px;
+      font-size: 14px;
+    }
+    nav a[aria-current]:after {
+      bottom: 0;
+    }
+  }
+</style>

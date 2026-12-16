@@ -1,0 +1,223 @@
+.library-page {
+  --library-ink: #171617;
+  --library-muted: #5e5145;
+  --library-accent: #9e401d;
+  --library-rule: #c3b29b;
+  background: #f6eedb;
+  color: var(--library-ink);
+  font-family: Arial, sans-serif;
+  min-height: 70vh;
+}
+
+.library-container {
+  width: min(88%, 1240px);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 7vw, 6.5rem);
+}
+
+.library-intro {
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  border-bottom: 1px solid var(--library-ink);
+}
+
+.library-intro h1 {
+  margin: 0;
+  font:
+    700 clamp(3.6rem, 8vw, 7.25rem)/0.93 'Josefin Sans',
+    sans-serif;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.library-controls {
+  display: grid;
+  grid-template-columns: minmax(15rem, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1.5rem;
+}
+
+.library-controls label {
+  display: grid;
+  min-width: 0;
+  gap: 0.5rem;
+}
+
+.library-controls label span,
+.library-results,
+.library-actions,
+.library-strength span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+
+.library-controls input,
+.library-controls select {
+  appearance: auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--library-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--library-ink);
+  font: inherit;
+}
+
+.library-controls input::placeholder {
+  color: var(--library-muted);
+}
+
+.library-controls :focus-visible,
+.library-results button:focus-visible,
+.library-row button:focus-visible,
+.library-row a:focus-visible {
+  outline: 2px solid var(--library-accent);
+  outline-offset: 3px;
+}
+
+.library-results {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--library-muted);
+  margin-top: 1.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--library-ink);
+}
+
+.library-results button {
+  color: var(--library-accent);
+  text-decoration: underline;
+}
+
+.library-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.library-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6rem 8rem auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--library-rule);
+}
+
+.library-beer h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font:
+    700 clamp(1.55rem, 3.1vw, 2.5rem)/1 'Josefin Sans',
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.library-beer h2 a:hover {
+  color: var(--library-accent);
+}
+
+.library-beer p,
+.library-date {
+  margin: 0.25rem 0 0;
+  color: var(--library-muted);
+  font-size: 0.9rem;
+}
+
+.library-strength {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.library-strength span {
+  color: var(--library-muted);
+}
+
+.library-actions {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.library-actions > button,
+.library-label > button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--library-accent);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.library-actions > button:hover,
+.library-label > button:hover {
+  background: transparent;
+  color: var(--library-accent);
+  text-decoration: underline;
+}
+
+.library-label > div {
+  font:
+    400 1rem/1.5 Arial,
+    sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.library-detail {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  color: var(--library-accent);
+  min-width: 2.75rem;
+  border: 1px solid var(--library-rule);
+  font-size: 1.2rem;
+}
+
+.library-actions .library-detail:hover {
+  color: #f6eedb;
+  background: var(--library-accent);
+  border-color: var(--library-accent);
+  text-decoration: none;
+}
+
+.library-empty {
+  margin-block: 2rem;
+  color: var(--library-muted);
+}
+
+@media (max-width: 720px) {
+  .library-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .library-search {
+    grid-column: 1 / -1;
+  }
+  .library-row {
+    grid-template-columns: 1fr auto;
+    column-gap: 0.75rem;
+    row-gap: 0.4rem;
+  }
+  .library-strength {
+    text-align: right;
+  }
+}
+
+@media (max-width: 420px) {
+  .library-container {
+    width: calc(100% - 2rem);
+  }
+  .library-controls {
+    gap: 0.65rem;
+  }
+  .library-controls select {
+    padding-inline: 0.3rem;
+    font-size: 0.82rem;
+  }
+}

@@ -1,13 +1,22 @@
 ---
+import { format, isValid, parseISO } from 'date-fns';
+import Orbit from '../../components/Orbit';
+import Layout from '../../layouts/Layout.astro';
+import SpotifyEmbed from '../../components/SpotifyEmbed';
+import BatchActions from './_BatchActions';
+import BatchHistory from './_BatchHistory';
 import { fetchBrews } from '../../utils/googleSheets';
 import type { Brew } from '../../types/brew';
+import './_batch.css';
 
 export async function getStaticPaths() {
   const brews = await fetchBrews();
-  return brews.map(brew => ({
-    params: { id: brew.id },
-    props: { brew },
-  }));
+  return brews
+    .filter((brew) => brew.id)
+    .map((brew) => ({
+      params: { id: brew.id },
+      props: { brew },
+    }));
 }
 
 interface Props {
@@ -15,16 +24,119 @@ interface Props {
 }
 
 const { brew } = Astro.props;
-const { id } = Astro.params;
-
-// Redirect to appropriate page based on beer status
-const destinations: Record<string, string> = {
-  'On Tap': `/?beer=${id}`,
-  'Kicked': `/?beer=${id}`,
-  'Fermenting': `/mission-control?beer=${id}`,
-  'Archive': `/library?beer=${id}`,
-};
-
-const destination = destinations[brew.status] || `/library?beer=${id}`;
-return Astro.redirect(destination);
+const brewDate = parseISO(brew.brew_date);
+const dateLabel = isValid(brewDate) ? format(brewDate, 'MMMM d, yyyy') : undefined;
+const metrics = [
+  { label: 'Alcohol by volume', value: `${brew.abv}%`, abbreviation: 'ABV' },
+  { label: 'International bitterness units', value: brew.ibu, abbreviation: 'IBU' },
+  { label: 'Original gravity', value: brew.og > 0 ? brew.og.toFixed(3) : '—', abbreviation: 'OG' },
+  { label: 'Final gravity', value: brew.fg > 0 ? brew.fg.toFixed(3) : '—', abbreviation: 'FG' },
+];
+const backLink = ['On Tap', 'Kicked'].includes(brew.status)
+  ? { path: '/', label: 'Taproom' }
+  : brew.status === 'Fermenting'
+    ? { path: '/mission-control', label: 'Fermenting' }
+    : { path: '/library', label: 'Batch library' };
 ---
+
+<Layout
+  title={`${brew.name} | No Tomorrow Brewing`}
+  description={`${brew.name} · ${brew.style} · Batch ${brew.id} from No Tomorrow Brewing.`}
+>
+  <main class="batch-page">
+    <div class="batch-container">
+      <nav class="batch-trail" aria-label="Batch navigation">
+        <a href={backLink.path}>← {backLink.label}</a>
+        <span>{brew.id}</span>
+      </nav>
+
+      <div class="batch-hero">
+        <div class="batch-poster"><Orbit name={brew.name} /></div>
+        <section class="batch-headline" aria-labelledby="batch-name">
+          <p class="batch-status">{brew.status}</p>
+          <h1 id="batch-name">{brew.name}</h1>
+          <p class="batch-style">{brew.style}</p>
+          <dl class="batch-metrics">
+            {
+              metrics.map((metric) => (
+                <div>
+                  <dt>
+                    <abbr title={metric.label}>{metric.abbreviation}</abbr>
+                  </dt>
+                  <dd>{metric.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <BatchActions brew={brew} client:load />
+        </section>
+      </div>
+
+      <div class="batch-notes">
+        <section aria-labelledby="batch-details">
+          <h2 id="batch-details">Brew notes</h2>
+          <dl class="batch-facts">
+            <div><dt>Batch</dt><dd>{brew.id}</dd></div>
+            {
+              dateLabel && (
+                <div>
+                  <>
+                    <dt>Brewed</dt>
+                    <dd>
+                      <time datetime={format(brewDate, 'yyyy-MM-dd')}>{dateLabel}</time>
+                    </dd>
+                  </>
+                </div>
+              )
+            }
+            {
+              brew.hops && (
+                <div>
+                  <>
+                    <dt>Hops</dt>
+                    <dd>{brew.hops}</dd>
+                  </>
+                </div>
+              )
+            }
+            {
+              brew.srm != null && (
+                <div>
+                  <>
+                    <dt>Color</dt>
+                    <dd>{brew.srm} SRM</dd>
+                  </>
+                </div>
+              )
+            }
+          </dl>
+          {
+            brew.status === 'Fermenting' && (
+              <a class="batch-tracking" href="/mission-control">
+                View fermentation dashboard
+              </a>
+            )
+          }
+        </section>
+        {
+          brew.spotify_id && (
+            <section aria-labelledby="batch-soundtrack">
+              <h2 id="batch-soundtrack">Brew soundtrack</h2>
+              <SpotifyEmbed
+                client:load
+                spotifyId={brew.spotify_id}
+                spotifyType={brew.spotify_type}
+                title="Show player"
+              />
+            </section>
+          )
+        }
+      </div>
+      {
+        (brew.tilt_sheet_id || import.meta.env.PUBLIC_TILT_DATA_URL) && (
+          <BatchHistory name={brew.name} tiltSheetId={brew.tilt_sheet_id} client:load />
+        )
+      }
+    </div>
+  </main>
+</Layout>
