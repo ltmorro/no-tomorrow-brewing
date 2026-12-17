@@ -142,7 +142,17 @@ const ripples = Array.from({ length: 31 }, (_, i) => {
       88,
     ) + 'H0Z'}></path>
   <path fill="#94a9b8" d="M0 439H1024V520H0Z"></path>
-  <path fill="#f9842e" d={ripples.join(' ')}></path>
+  <!-- Interleave the existing strokes so adjacent glints move independently. -->
+  <g class="reflection" fill="#f9842e">
+    {[0, 1, 2, 3].map(layer => (
+      <path d={ripples.filter((_, i) => i % 4 === layer).join(' ')} />
+    ))}
+    <g class="glints" fill="#fff0bb" opacity="0">
+      <path d="M625 452l44 -2 51 2 -45 2Z M664 480l25 -2 18 2 -20 2Z M649 503l18 -1 19 1 -17 2Z"/>
+      <path d="M664 462l39 -2 32 2 -42 2Z M626 475l22 -2 17 2 -20 1Z M662 495l31 -2 21 2 -24 2Z"/>
+      <path d="M621 467l40 -2 27 2 -28 2Z M653 488l30 -2 37 2 -30 2Z M664 510l13 -2 12 2 -11 1Z"/>
+    </g>
+  </g>
   <path
     fill="#211e29"
     d={trace(
@@ -197,5 +207,30 @@ const ripples = Array.from({ length: 31 }, (_, i) => {
     .orbit {
       clip-path: url(#skyline);
     }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .reflection path {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .reflection > path {
+      animation: ripple 4s ease-in-out infinite;
+    }
+    .reflection > path:nth-child(2) { animation-delay: -2.1s; }
+    .reflection > path:nth-child(3) { animation: ripple 3s ease-in-out -0.7s infinite; }
+    .reflection > path:nth-child(4) { animation: ripple 3s ease-in-out -2.3s infinite; }
+    .glints { opacity: 1; }
+    .glints path { animation: glint 3s ease-in-out infinite; }
+    .glints path:nth-child(2) { animation: glint 2.4s ease-in-out -1.3s infinite reverse; }
+    .glints path:nth-child(3) { animation: glint 4s ease-in-out -2.9s infinite; }
+  }
+  @keyframes ripple {
+    0%, 100% { transform: translateX(-7px) scaleX(.89); opacity: .66; }
+    50% { transform: translateX(7px) scaleX(1.1); opacity: 1; }
+  }
+  @keyframes glint {
+    0%, 100% { transform: translateX(-10px) scaleX(.45); opacity: 0; }
+    36% { transform: translateX(3px) scaleX(.95); opacity: .93; }
+    68% { transform: translateX(9px) scaleX(.6); opacity: .08; }
   }
 </style>
